@@ -1,0 +1,82 @@
+/*
+VOICE: rádio popular do interior — calorosa, direta, cheia de energia, como um locutor de manhã.
+IDEA: o painel de um rádio antigo — dial de frequência, ponteiro e a luz "no ar" acesa.
+PICTURE: um grande dial de sintonia com o ponteiro em 97,3 e ondas saindo da antena.
+COLOUR and TYPE: coral-vermelho "no ar" dominante, ameixa profunda de apoio, amarelo-sol como acento. Archivo (900) + Inter.
+LAYOUT: cabeçalho, faixa coral de ponta a ponta com título + dial, programação, notícias, transmissões, anuncie, rodapé, player fixo embaixo.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#fffaf5,#150d1f);--ink:light-dark(#22142e,#f6eefc);--soft:light-dark(#6b5a78,#b9a8c8);
+  --card:light-dark(#ffffff,#22162f);--line:light-dark(#efe2d8,#33254a);
+  --coral:#ff4f2e;--coral2:#e23b1c;--plum:#2a1640;--sun:#ffd23f;--onc:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.muted{color:var(--soft)}
+.sample{font-size:13px;color:var(--soft);margin-top:14px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Cabeçalho */
+.top{position:sticky;top:0;z-index:20;background:var(--plum);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 22px/1 Archivo,sans-serif}
+.logo b{background:var(--coral);padding:6px 9px;border-radius:8px}
+.logo small{font:600 13px Inter,sans-serif;color:var(--sun)}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a[aria-current]{background:rgba(255,255,255,.12)}
+.onair{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;font-weight:800;font-size:13px;padding:6px 12px;border-radius:99px}
+.onair i{width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:760px){.nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav a{flex:none}}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;border:0;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.sun{background:var(--sun);color:var(--plum)}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.coral{background:var(--coral);color:#fff}
+
+/* Equalizador */
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px}
+.eq span{width:4px;height:30%;background:currentColor;border-radius:2px}
+.playing .eq span{animation:eq .9s ease-in-out infinite}
+.playing .eq span:nth-child(2){animation-delay:-.3s}.playing .eq span:nth-child(3){animation-delay:-.6s}.playing .eq span:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+
+/* Player fixo */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--plum);color:#fff;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.player .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px)}
+.pbtn{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:var(--coral);color:#fff;cursor:pointer;display:grid;place-items:center}
+.pbtn svg{width:22px;height:22px}
+.pinfo{flex:1;line-height:1.3}
+.pinfo b{display:block;font-size:15px}.pinfo span{font-size:13px;color:#cdbfe0}
+.vol{width:120px;accent-color:var(--coral)}
+@media(max-width:600px){.vol,.player .eq{display:none}}
+
+/* Rodapé */
+.foot{background:var(--plum);color:#e9defa;padding:48px max(5vw,16px) 32px}
+.foot .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.foot h3{font-size:17px;margin-bottom:10px;color:#fff}
+.foot a{display:block;text-decoration:none;padding:4px 0;color:#e9defa}
+.foot p{margin:6px 0}
+.foot .copy{max-width:1240px;margin:32px auto 0;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;font-size:13px;color:#b9a8c8}
+@media(max-width:700px){.foot .wrap{grid-template-columns:1fr}}
+
+/* Cartões de notícia (compartilhados) */
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+.nc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;cursor:pointer;transition:transform .2s}
+.nc:hover{transform:translateY(-3px)}
+.thumb{aspect-ratio:16/9;position:relative;overflow:hidden}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.nc .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sun);color:var(--plum)}
+.nc h3{font-size:20px;font-weight:800}
+.nc p{margin:0;color:var(--soft);font-size:15px}
+.nc time{font-size:13px;color:var(--soft);margin-top:auto}

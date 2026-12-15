@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rádio FM 97,3</title>
+<meta name="description" content="Responsive web template for local FM radio stations with live audio player, automatic schedule, and news portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>Rádio</b><span>FM <small>97,3</small></span></a>
+    <span class="onair"><i></i>NO AR</span>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html" aria-current="page">Início</a>
+      <a href="#programacao">Programação</a>
+      <a href="noticias.html">Notícias</a>
+      <a href="#ao-vivo">Transmissões</a>
+      <a href="#anuncie">Anuncie</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Destaque: ao vivo ===== -->
+<style>
+.hero{background:var(--coral);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:900;line-height:.98}
+.hero p.lead{font-size:18px;max-width:34em;margin:18px 0 26px;color:#fff3ee}
+.now{display:flex;align-items:center;gap:14px;background:rgba(42,22,64,.9);border-radius:16px;padding:14px 18px;margin-bottom:24px;max-width:460px}
+.now small{display:block;font-size:13px;color:var(--sun);font-weight:700}
+.now b{font-size:18px}.now span{font-size:14px;color:#d9cbe9}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.dial{width:100%;aspect-ratio:1/1;max-height:520px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.dial{max-height:360px}}
+</style>
+<section class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>A voz da cidade, ao vivo 24 horas</h1>
+      <p class="lead">Notícia, música, esporte e a participação de quem mora aqui. Ouça pelo rádio, pelo celular ou direto no site — de onde você estiver.</p>
+      <div class="now">
+        <span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <div><small>Agora no ar</small><b data-now>Programa</b><br><span data-host></span></div>
+      </div>
+      <div class="cta">
+        <button class="btn sun" data-play aria-pressed="false"><span class="ic"></span><span class="lb">Ouvir ao vivo</span></button>
+        <a class="btn ghost" href="https://wa.me/5586900000000">Mande seu recado no WhatsApp</a>
+      </div>
+    </div>
+
+    <svg class="dial" viewBox="0 0 500 500" role="img" aria-label="Dial de rádio sintonizado em 97,3">
+      <defs>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2058"/><stop offset="1" stop-color="#1c0f2c"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
+        <radialGradient id="knob" cx=".35" cy=".3"><stop offset="0" stop-color="#ff8a6e"/><stop offset="1" stop-color="#c22e12"/></radialGradient>
+      </defs>
+      <!-- ondas da antena -->
+      <g fill="none" stroke="#fff" stroke-linecap="round" class="waves">
+        <path d="M380 70 a40 40 0 0 1 40 -40" stroke-width="8" opacity=".9"/>
+        <path d="M380 95 a70 70 0 0 1 65 -65" stroke-width="7" opacity=".55"/>
+        <path d="M380 120 a100 100 0 0 1 90 -90" stroke-width="6" opacity=".3"/>
+      </g>
+      <line x1="360" y1="150" x2="388" y2="62" stroke="#2a1640" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="388" cy="60" r="9" fill="#ffd23f"/>
+      <!-- sombra -->
+      <ellipse cx="250" cy="452" rx="200" ry="18" fill="rgba(0,0,0,.2)"/>
+      <!-- corpo do rádio -->
+      <rect x="40" y="140" width="420" height="300" rx="36" fill="url(#body)"/>
+      <rect x="40" y="140" width="420" height="300" rx="36" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3"/>
+      <!-- visor do dial -->
+      <rect x="72" y="172" width="356" height="112" rx="16" fill="url(#glass)"/>
+      <g id="ticks" stroke="#2a1640" stroke-width="2"></g>
+      <g font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#2a1640" text-anchor="middle">
+        <text x="102" y="270">88</text><text x="166" y="270">92</text><text x="230" y="270">96</text><text x="294" y="270">100</text><text x="358" y="270">104</text>
+      </g>
+      <text x="96" y="200" font-family="Inter,sans-serif" font-weight="800" font-size="13" fill="#2a1640">FM</text>
+      <line x1="251" y1="180" x2="251" y2="276" stroke="#ff4f2e" stroke-width="5" stroke-linecap="round"/>
+      <rect x="226" y="186" width="50" height="22" rx="11" fill="#ff4f2e"/>
+      <text x="251" y="202" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="13" fill="#fff">97,3</text>
+      <!-- alto-falante -->
+      <g fill="rgba(255,255,255,.14)" id="grill"></g>
+      <!-- botões -->
+      <circle cx="380" cy="360" r="42" fill="rgba(0,0,0,.3)"/>
+      <circle cx="376" cy="355" r="40" fill="url(#knob)"/>
+      <line x1="376" y1="355" x2="396" y2="330" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="290" cy="356" r="22" fill="#ffd23f"/><circle cx="286" cy="352" r="8" fill="#fff6d6"/>
+      <circle cx="90" cy="410" r="7" fill="#ff4f2e" class="led"/>
+      <text x="104" y="415" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#fff">NO AR</text>
+    </svg>
+  </div>
+</section>
+<style>.led{animation:blink 1.2s infinite}.playing .waves{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.4}}</style>
+
+<!-- ===== Programação ===== -->
+<style>
+.grade-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(24px,4vw,64px);align-items:start}
+.grade{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.grade li{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.grade .t{font:900 26px/1 Archivo,sans-serif;white-space:nowrap}
+.grade b{display:block;font-size:17px}.grade span{color:var(--soft);font-size:14px}
+.grade li.cur{background:var(--sun);color:var(--plum);border-radius:12px;padding-inline:14px;margin-inline:-14px;border-color:transparent}
+.grade li.cur span{color:var(--plum)}
+.pill{font-size:13px;font-weight:800;background:var(--coral);color:#fff;padding:4px 10px;border-radius:99px;white-space:nowrap}
+@media(max-width:760px){.grade-wrap{grid-template-columns:1fr}.grade li{grid-template-columns:72px 1fr auto}.grade .t{font-size:21px}}
+</style>
+<section class="band" id="programacao">
+  <div class="wrap grade-wrap">
+    <div>
+      <h2>Programação de hoje</h2>
+      <p class="muted">De segunda a sexta. O programa que está no ar agora aparece destacado e o player toca a mesma coisa que o rádio.</p>
+      <p class="sample">Programas e locutores fictícios, só para exemplo.</p>
+    </div>
+    <ol class="grade" id="grade"></ol>
+  </div>
+</section>
+
+<!-- ===== Últimas notícias ===== -->
+<style>
+.news-band{background:light-dark(#fff1e8,#1c1229)}
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+</style>
+<section class="band news-band" id="noticias">
+  <div class="wrap">
+    <div class="head-row">
+      <div><h2>Últimas notícias</h2><p class="muted" style="margin:8px 0 0">O que está acontecendo na cidade, apurado pela redação da rádio.</p></div>
+      <a class="btn coral" href="noticias.html">Ver todas as notícias</a>
+    </div>
+    <div class="news" id="latest"></div>
+    <p class="sample">Notícias de exemplo.</p>
+  </div>
+</section>
+
+<!-- ===== Transmissões ao vivo ===== -->
+<style>
+.live-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.ev{background:var(--plum);color:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:220px;position:relative;overflow:hidden}
+.ev:nth-child(2){background:var(--coral)}.ev:nth-child(3){background:#1f8fb8}
+.ev .when{font-weight:800;font-size:14px;color:var(--sun)}
+.ev:nth-child(2) .when{color:var(--plum)}
+.ev h3{font-size:24px;font-weight:900}
+.ev p{margin:0;font-size:15px;opacity:.9}
+.ev .btn{margin-top:auto;align-self:flex-start;min-height:44px}
+.ev svg{position:absolute;right:-20px;top:-20px;width:120px;opacity:.18}
+@media(max-width:860px){.live-grid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ao-vivo">
+  <div class="wrap">
+    <h2>A rádio vai aonde o povo está</h2>
+    <p class="muted" style="max-width:40em">Sessões da Câmara, jogos, festas e eventos da cidade transmitidos ao vivo — no rádio, no site e nas redes, com áudio e vídeo.</p>
+    <div class="live-grid">
+      <article class="ev">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/></svg>
+        <span class="when">Toda terça · 9h</span>
+        <h3>Sessão da Câmara ao vivo</h3>
+        <p>Acompanhe as votações e os debates dos vereadores, com comentário da nossa equipe.</p>
+        <button class="btn sun" data-play><span class="ic"></span><span class="lb">Ouvir ao vivo</span></button>
+      </article>
+      <article class="ev">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/></svg>
+        <span class="when">Domingo · 15h</span>
+        <h3>Final do Campeonato de Bairros</h3>
+        <p>Narração lance a lance, entrevistas no gramado e resenha depois do jogo.</p>
+        <a class="btn sun" href="noticias.html#futebol">Saiba mais</a>
+      </article>
+      <article class="ev">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/></svg>
+        <span class="when">20 de dezembro · 19h</span>
+        <h3>Cantata de Natal na praça</h3>
+        <p>Corais da cidade com transmissão em áudio e vídeo pelo site e pelas redes.</p>
+        <a class="btn sun" href="noticias.html#natal">Saiba mais</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Anuncie ===== -->
+<style>
+.ads{background:var(--plum);color:#fff}
+.ads .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,4vw,64px);align-items:center}
+.ads p{color:#d9cbe9}
+.plans{display:grid;gap:14px}
+.plan{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 20px}
+.plan .n{width:48px;height:48px;border-radius:12px;background:var(--sun);color:var(--plum);display:grid;place-items:center}
+.plan .n svg{width:24px;height:24px}
+.plan b{font-size:18px}.plan span{display:block;font-size:15px;color:#d9cbe9}
+@media(max-width:860px){.ads .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band ads" id="anuncie">
+  <div class="wrap">
+    <div>
+      <h2>Sua marca na voz da cidade</h2>
+      <p>Anuncie no rádio e no site ao mesmo tempo. O comércio local fala direto com quem compra aqui.</p>
+      <a class="btn sun" href="#contato">Quero anunciar</a>
+    </div>
+    <div class="plans">
+      <div class="plan"><span class="n"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></span><div><b>Spot de 30 segundos</b><span>Comercial gravado com a voz dos nossos locutores, nos horários que você escolher.</span></div></div>
+      <div class="plan"><span class="n"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span><div><b>Patrocínio de programa</b><span>“Oferecimento” no início e no fim, com citação ao vivo pelo apresentador.</span></div></div>
+      <div class="plan"><span class="n"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v12H3zm2 2v8h14V6zM8 18h8v2H8z"/></svg></span><div><b>Banner no site e no player</b><span>Sua marca aparece para quem ouve pelo celular e lê as notícias.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Rodapé / contato ===== -->
+<footer class="foot" id="contato">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><b>Rádio</b><span>FM <small>97,3</small></span></a>
+      <p style="margin-top:14px">Rua Exemplo, 123 — Centro</p>
+      <p>WhatsApp do estúdio: (86) 9 0000-0000</p>
+      <p>contato@suaradio.com.br</p>
+    </div>
+    <div><h3>Navegue</h3><a href="#programacao">Programação</a><a href="noticias.html">Notícias</a><a href="#ao-vivo">Transmissões</a><a href="#anuncie">Anuncie</a></div>
+    <div><h3>Redes</h3><a href="https://instagram.com">Instagram</a><a href="https://youtube.com">YouTube</a><a href="https://facebook.com">Facebook</a></div>
+  </div>
+  <p class="copy">© 2026 Rádio FM 97,3 — nome, endereço e contatos fictícios, só para demonstração.</p>
+</footer>
+
+<!-- ===== Player fixo ===== -->
+<div class="player" role="region" aria-label="Player ao vivo">
+  <div class="wrap">
+    <button class="pbtn" data-play aria-pressed="false" aria-label="Tocar ou pausar"><span class="ic"></span></button>
+    <div class="pinfo"><b>Rádio FM 97,3 · <span data-now style="color:#fff;font-size:15px"></span></b><span data-host></span></div>
+    <span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <input class="vol" id="vol" type="range" min="0" max="100" value="80" aria-label="Volume">
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+{
+  // marcações do dial
+  const t = document.getElementById('ticks');
+  let s = '';
+  for (let i=0;i<=40;i++){ const x = 102 + i*6.4; s += `<line x1="${x}" y1="${i%5?226:218}" x2="${x}" y2="246"/>`; }
+  t.innerHTML = s;
+  // grade do alto-falante
+  const g = document.getElementById('grill'); let d='';
+  for (let r=0;r<4;r++) for (let c=0;c<14;c++) d += `<circle cx="${84+c*13}" cy="${322+r*22}" r="4"/>`;
+  g.innerHTML = d;
+
+  // programação
+  const fmt = h => String(h%24).padStart(2,'0')+'h';
+  document.getElementById('grade').innerHTML = GRADE.map(p => {
+    const cur = p === CUR;
+    return `<li class="${cur?'cur':''}"><span class="t">${fmt(p[0])}</span><div><b>${esc(p[1])}</b><span>${esc(p[2])}</span></div>${cur?'<span class="pill">No ar</span>':''}</li>`;
+  }).join('');
+
+  // últimas notícias
+  document.getElementById('latest').innerHTML = NEWS.slice(0,3).map(card).join('');
+}
+</script>
+</body>
+</html>
